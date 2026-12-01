@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="app">
+    <img id="logo" src="https://www.nfse.gov.br/EmissorNacional/img/logo-header-simples.svg" alt="NFS-e" onerror="this.remove()">
+    <div>
+      <h1>NFS-e Assistida</h1>
+      <div class="sub">Preenche, você revisa e emite</div>
+    </div>
+  </header>
+  <div id="aviso" class="aviso" hidden></div>
+  <div id="empresa" class="empresa"></div>
+
+  <section id="loteBox" class="lote" hidden>
+    <div class="cab">Lote em andamento</div>
+    <div id="lote"></div>
+    <button id="cancelar" type="button" class="sec">Cancelar lote</button>
+  </section>
+
+  <section id="form">
+    <label>Tomador <small>(CNPJ/CPF, ou <b>NI</b> para não informado)</small>
+      <input id="tomador" placeholder="CNPJ/CPF ou NI" autocomplete="off">
+    </label>
+    <div class="linha">
+      <label>Código de tributação <input id="codigo" placeholder="10.01.02" autocomplete="off"></label>
+      <label>NBS <input id="nbs" placeholder="109061100" autocomplete="off"></label>
+    </div>
+    <label><span id="lblDesc">Descrição do serviço</span> <small id="dicaDesc"></small>
+      <textarea id="descricao" rows="2" maxlength="2000"></textarea>
+    </label>
+
+    <div class="cab"><span id="tituloNotas">Nota</span> <small id="dicaNotas">(data, valor)</small></div>
+    <div id="linhas"></div>
+    <div class="acoes">
+      <button id="add" type="button" class="sec">+ notas</button>
+      <input id="qtd" type="number" min="1" max="50" value="1" title="Quantas notas adicionar" class="qtd">
+      <button id="colar" type="button" class="sec">Colar do Excel</button>
+    </div>
+    <div id="colarBox" hidden>
+      <textarea id="colarTxt" rows="4" placeholder="Cole as colunas: data, valor e (opcional) descrição"></textarea>
+      <button id="colarOk" type="button" class="sec">Usar colado</button>
+    </div>
+
+    <details>
+      <summary>Opções avançadas <span id="avDot" class="dot" hidden title="Há opções diferentes do padrão nesta empresa">●</span></summary>
+      <label>Regime de apuração (Simples Nacional)
+        <select id="regime">
+          <option value="1">1 — Tributos federais e municipal pelo Simples</option>
+          <option value="2">2 — Federais pelo Simples e ISSQN pela NFS-e</option>
+          <option value="3">3 — Federais e municipal pela NFS-e</option>
+        </select>
+      </label>
+      <label>Código complementar municipal (ex.: 10.01.02.001)
+        <input id="complementar" type="text" placeholder="deixe vazio se não pedir">
+      </label>
+      <label>Retenção do ISSQN pelo tomador
+        <select id="retencao">
+          <option value="nao">Não</option>
+          <option value="tomador">Sim — retido pelo tomador</option>
+        </select>
+      </label>
+      <label>Alíquota do Simples Nacional (%)
+        <input id="aliquota" type="text" value="6,00">
+      </label>
+    </details>
+
+    <div id="resumo" class="resumo"></div>
+    <div id="erros" class="erros"></div>
+    <button id="iniciar" type="button">Conferir e iniciar</button>
+  </section>
+
+  <details class="hist">
+    <summary>Histórico <span id="histN"></span></summary>
+    <div id="hist"></div>
+    <button id="limpaHist" type="button" class="sec">Limpar histórico</button>
+  </details>
+  <footer class="rodape">v<span id="ver"></span> · extensão não oficial, sem vínculo com o portal NFS-e</footer>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

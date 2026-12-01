@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "NFS-e Assistida",
+  "version": "0.4.0",
+  "description": "Preenche as notas de serviço no Emissor Nacional (NFS-e) e para antes de emitir, para você conferir.",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://www.nfse.gov.br/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "NFS-e Assistida" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nfse.gov.br/EmissorNacional/*"],
+      "js": ["page-lib.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.nfse.gov.br/EmissorNacional/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
